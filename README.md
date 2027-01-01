@@ -1,50 +1,16 @@
-# React + TypeScript + Vite
+# Notesapp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite notes app on the new AWS Amplify (Postgres, email sign-in).
 
-Currently, two official plugins are available:
+## Set up
+Needs Node 22.12+, a current AWS CLI v2 signed in to your account, and Docker (for local runs).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Delete the old `amplify/` folder, `src/App.css`, `src/assets/` and `public/vite.svg`, then copy these files in.
+2. `npm install`
+3. `aws amplifygen3 local init --type fullstack` (keep the provided `amplify.jsonc`)
+4. `aws amplifygen3 local migration create --description "create notes"`
+   then paste `db/create_notes.sql` into the new file in `migrations/`.
+5. `aws amplifygen3 local run`
+6. When it works locally: `aws amplifygen3 deploy`, then `aws amplifygen3 deploy --env production`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
-
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
-
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+Commit `package-lock.json`, `amplify.jsonc` and `migrations/`.

@@ -1,0 +1,16 @@
+{
+  // Must be unique in your AWS account
+  "name": "notesapp",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Notesapp",
+      "emailAndPassword": { "enabled": true, "minPasswordLength": 10 }
+    }
+  },
+  "spa_fallback": "/index.html"
+}
