@@ -30,3 +30,5 @@ node_modules
 amplify_outputs*
 amplifyconfiguration*
 amplify.local.json
+
+/amplify.local.json
